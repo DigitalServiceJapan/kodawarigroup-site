@@ -89,9 +89,37 @@ a{color:inherit}
 dl{margin:0;display:grid;grid-template-columns:7em 1fr;gap:6px 12px;font-size:.9rem}
 dt{color:var(--muted)} dd{margin:0}
 
-footer{margin-top:64px;padding:26px 0 34px;border-top:1px solid var(--line);font-size:.8rem;color:var(--muted);text-align:center}
-footer nav{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 22px;margin-bottom:10px}
-footer a{text-decoration:none}
+/* Footer (same style as sister sites) */
+.site-footer{margin-top:64px;background:var(--paper);border-top:1px solid var(--line);color:var(--ink)}
+.site-footer a{color:inherit;text-decoration:none}
+.footer-main{display:grid;grid-template-columns:auto 1fr auto auto auto auto;align-items:center;padding:30px 0}
+.footer-main>*{padding:0 24px}
+.footer-main>*+*{border-left:1px solid var(--line)}
+.f-group{padding-left:0}
+.f-group img{width:128px;height:128px;border-radius:26px;box-shadow:0 4px 14px rgba(60,45,20,.12)}
+.slogan p{margin:0;font-family:var(--serif);font-size:1.45rem;line-height:1.7;letter-spacing:.08em}
+.slogan b{color:var(--gold);font-weight:500}
+.sister{display:flex;flex-direction:column;align-items:center;align-self:stretch;text-align:center;min-width:150px;line-height:1.25}
+.sister img{width:84px;height:84px;border-radius:18px;box-shadow:0 2px 10px rgba(60,45,20,.10)}
+.sister strong{font-size:1.2rem;letter-spacing:.02em;margin-top:6px}
+.sister small{font-size:.66rem;color:var(--muted);white-space:nowrap}
+.sister:hover,.footer-nav a:hover{color:var(--gold)}
+.footer-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;padding:12px 0 22px;border-top:1px solid var(--line);font-size:.78rem;color:var(--muted)}
+.footer-nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+@media (max-width:980px){
+  .footer-main{grid-template-columns:1fr 1fr;row-gap:22px}
+  .footer-main>*+*{border-left:0}
+  .footer-main>*{padding:0}
+  .sister{min-width:0}
+}
+@media (max-width:640px){
+  .footer-main{grid-template-columns:1fr 1fr;column-gap:10px;row-gap:24px;padding:26px 0}
+  .slogan p{font-size:1rem;letter-spacing:.04em}
+  .f-group img{width:100px;height:100px;border-radius:22px}
+  .sister img{width:64px;height:64px;border-radius:14px}
+  .sister strong{font-size:.9rem;white-space:nowrap;letter-spacing:0}
+  .sister small{font-size:.6rem}
+}
 
 @media (max-width:900px){
   .nav{display:none}
@@ -173,7 +201,7 @@ footer a{text-decoration:none}
     </div>
   </section>
 
-  <section class="section" aria-labelledby="about-h">
+  <section class="section" id="about" aria-labelledby="about-h">
     <div class="section-heading"><h2 id="about-h">私たちについて</h2></div>
     <div class="about">
       <div class="card">
@@ -191,14 +219,21 @@ footer a{text-decoration:none}
   </section>
 </main>
 
-<footer>
-  <nav aria-label="フッターメニュー">
-    <a href="https://kodawariinterior.jp/">こだわりインテリア</a>
-    <a href="https://kodawarikaden.jp/">こだわり家電</a>
-    <a href="https://kodawaripc.jp/">こだわりPC</a>
-    <a href="https://shop.kodawarigroup.jp/">こだわりストア</a>
-  </nav>
-  © 2026 こだわりグループ
+<footer class="site-footer">
+  <div class="frame">
+    <div class="footer-main">
+      <div class="f-group"><img src="/assets/logo-kodawari-group-240.webp" width="240" height="240" alt="こだわりグループ" loading="lazy" decoding="async"></div>
+      <div class="slogan"><p>こだわりで、<br>もっと<b>豊</b>かな毎日を。</p></div>
+      <a class="sister" href="https://kodawariinterior.jp/"><img src="/assets/logo-interior-badge-192.webp" width="192" height="192" alt="" loading="lazy" decoding="async"><strong>こだわりインテリア</strong><small>暮らしに<br>こだわりを</small></a>
+      <a class="sister" href="https://kodawarikaden.jp/"><img src="/assets/logo-kodawarikaden-192.webp" width="192" height="192" alt="" loading="lazy" decoding="async"><strong>こだわり家電</strong><small>電気代で選ぶ<br>家電ガイド</small></a>
+      <a class="sister" href="https://kodawaripc.jp/"><img src="/assets/logo-kodawaripc-192.webp" width="192" height="192" alt="" loading="lazy" decoding="async"><strong>こだわりPC</strong><small>PCパーツ・パソコン選びを<br>もっとわかりやすく</small></a>
+      <a class="sister" href="https://shop.kodawarigroup.jp/"><img src="/assets/logo-kodawaristore-192.webp" width="192" height="192" alt="" loading="lazy" decoding="async"><strong>こだわりストア</strong><small>暮らしに、<br>こだわりのグリーンを。</small></a>
+    </div>
+    <div class="footer-bottom">
+      <nav class="footer-nav" aria-label="サイト情報"><a href="#about">運営者情報</a><a href="https://shop.kodawarigroup.jp/">こだわりストア（自社ショップ）</a></nav>
+      <small>© 2026 こだわりグループ</small>
+    </div>
+  </div>
 </footer>
 </body>
 </html>
