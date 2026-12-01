@@ -39,14 +39,14 @@ a{color:inherit}
 .nav a:hover,.nav a[aria-current]{border-color:var(--gold)}
 
 /* Hero */
-.hero{position:relative;min-height:520px;display:flex;align-items:center;overflow:hidden;background:#e9e1d4}
+.hero{position:relative;aspect-ratio:1881/836;overflow:hidden;background:#e9e1d4}
 .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(247,244,238,.92) 0%,rgba(247,244,238,.72) 36%,rgba(247,244,238,0) 70%)}
-.hero-content{position:relative;z-index:1;padding:72px 0}
+.hero-content{position:absolute;left:33.9%;top:24.5%;transform:translateX(-50%);z-index:1;text-align:center;padding:2.2vw 3.6vw;width:max-content}
+.hero-content::before{content:"";position:absolute;left:50%;top:50%;width:130%;height:230%;transform:translate(-50%,-50%);z-index:-1;pointer-events:none;background:radial-gradient(closest-side,rgba(255,252,246,.9) 0%,rgba(255,251,244,.82) 30%,rgba(255,250,242,.55) 58%,rgba(255,249,240,.22) 80%,rgba(255,249,240,0) 100%)}
 .nw{white-space:nowrap}
-.eyebrow{margin:0 0 14px;color:#7d6634;font-weight:700;font-size:.75rem;letter-spacing:.3em}
-.hero h1{margin:0;font-family:var(--serif);font-weight:500;font-size:clamp(1.7rem,3.5vw,3rem);line-height:1.5;letter-spacing:.05em}
-.hero p.sub{margin:18px 0 30px;max-width:540px;font-size:1rem}
+.hero h1{margin:0;font-family:var(--serif);font-weight:600;color:#1f1d1a;font-size:clamp(1.4rem,2.48vw,2.8rem);line-height:1.45;letter-spacing:.06em;text-shadow:0 0 8px #fffbf5,0 0 16px rgba(255,251,245,.95),0 0 30px rgba(255,250,242,.9),0 0 54px rgba(255,249,240,.7)}
+.hero p.sub{margin:1em 0 0;font-size:clamp(.9rem,1.2vw,1.3rem);color:#1f1d1a;font-weight:600;letter-spacing:.02em;text-shadow:0 0 6px #fffbf5,0 0 14px rgba(255,251,245,.95),0 0 26px rgba(255,250,242,.85),0 0 44px rgba(255,249,240,.65)}
+.hero .btn{min-height:0;padding:.85em 2.6em;font-size:clamp(.82rem,1.05vw,1.05rem);border-radius:5px;background:#353431}
 .btn{display:inline-flex;align-items:center;gap:14px;min-height:48px;padding:12px 28px;border-radius:4px;background:var(--dark);color:#fff;text-decoration:none;font-size:.9rem;letter-spacing:.08em;transition:opacity .2s,transform .2s}
 .btn:hover{opacity:.88;transform:translateY(-1px)}
 
@@ -102,12 +102,11 @@ footer a{text-decoration:none}
 @media (max-width:640px){
   .frame{width:min(1240px,100% - 32px)}
   .wordmark span{font-size:1.1rem}
-  .hero{min-height:480px;align-items:flex-end}
-  .hero img{object-position:30% center}
-  .hero::after{background:linear-gradient(0deg,rgba(247,244,238,.96) 0%,rgba(247,244,238,.78) 48%,rgba(247,244,238,.05) 100%)}
-  .hero-content{padding:170px 0 34px}
-  .hero p.sub{font-size:.9rem}
-  .section{padding:44px 0 4px}
+  .hero{aspect-ratio:auto;display:flex;flex-direction:column;background:var(--ivory)}
+  .hero img{position:static;height:auto;aspect-ratio:1881/836}
+  .hero-content{position:static;transform:none;width:auto;padding:26px 16px 34px}
+  .hero-content::before{display:none}
+    .section{padding:44px 0 4px}
   .section-heading{gap:12px}
   .cats{grid-template-columns:1fr;gap:14px}
   .store-body{padding:26px 22px}
@@ -134,11 +133,9 @@ footer a{text-decoration:none}
 
 <section class="hero">
   <img src="/assets/hero-living.webp" width="1881" height="836" alt="" fetchpriority="high">
-  <div class="frame hero-content">
-    <p class="eyebrow">KODAWARI GROUP</p>
+  <div class="hero-content">
     <h1><span class="nw">こだわりのある暮らしを、</span><br><span class="nw">ひとつの場所で。</span></h1>
-    <p class="sub">インテリア・家電・パソコン選びを、こだわりの視点でわかりやすく。</p>
-    <a class="btn" href="#sites">サイトを見る <span aria-hidden="true">›</span></a>
+    <p class="sub">インテリア・家電・パソコンを、こだわりの視点で。</p>
   </div>
 </section>
 
